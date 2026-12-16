@@ -7,7 +7,11 @@ import { site } from "@/config/site";
 import "./globals.css";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const mono = Geist_Mono({
+  preload: false,
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 const editorial = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],

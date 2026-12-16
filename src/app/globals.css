@@ -282,7 +282,7 @@
   min-height: clamp(
     37rem,
     calc(100svh - var(--header-height) - 4.8125rem),
-    68rem
+    min(78vw, 68rem)
   );
   padding-block: clamp(3rem, 5vw, 6rem);
 }

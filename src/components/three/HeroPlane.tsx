@@ -79,8 +79,9 @@ export function HeroPlane() {
           width={1600}
           height={1200}
           alt=""
-          loading="eager"
-          unoptimized
+          preload
+          fetchPriority="high"
+          sizes="(max-width: 767px) min(67vw, 277px), (max-width: 1700px) 45vw, 755px"
         />
         {interactive && (
           <PlaneBoundary>
