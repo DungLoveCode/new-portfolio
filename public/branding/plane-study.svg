@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" color="#f7f4eb" overflow="visible" viewBox="-96 0 796 580" role="img" aria-label="Folded paper plane with the Signature D">
+<defs>
+<linearGradient id="paper" x2=".7" y2=".9"><stop stop-color="#fcf6e0"/><stop offset=".48" stop-color="#fffef5"/><stop offset="1" stop-color="#d8d8cf"/></linearGradient>
+<linearGradient id="crease"><stop stop-color="#8a90a5"/><stop offset=".6" stop-color="#d1d2cf"/><stop offset="1" stop-color="#fcf7e6"/></linearGradient>
+<linearGradient id="nose" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#b8bbca"/><stop offset=".4" stop-color="#f0ecdc"/><stop offset="1" stop-color="#fffdf3"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="3" stitchTiles="stitch"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="blur" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<path d="M-90 538C80 384 183 624 227 485C249 405 95 415 131 490S328 565 370 368" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="9 10"/>
+<g transform="rotate(9 350 270)">
+<path d="M35 283L610 50L452 489L305 404L234 462L211 340Z" fill="#07165d" opacity=".5" filter="url(#blur)" transform="translate(14 32)"/>
+<path d="M26 281L647 25L226 341Z" fill="url(#nose)"/>
+<path d="M226 340L647 25L262 471Z" fill="url(#crease)"/>
+<path d="M262 471L286 357L647 25Z" fill="#444d70"/>
+<path d="M262 471L313 382L363 402Z" fill="#9396a6"/>
+<path d="M278 360L647 25L497 485Z" fill="url(#paper)"/>
+<path d="M26 281L647 25L497 485L361 407L262 471L226 340Z" filter="url(#grain)" opacity=".26"/>
+<path d="M26 281L647 25L278 360L497 485" fill="none" stroke="white" stroke-width="2"/>
+<g transform="matrix(.25 .14 -.13 .29 425 308)" fill="#214cc4"><path  fill-rule="evenodd" d="M14 86C56 10 207 -8 234 72C262 156 141 242 51 230C-7 222 18 166 67 144L89 84L141 66L92 195C152 178 210 116 190 75C171 36 83 58 34 106Z"/></g>
+<path d="M471 97L553 68M379 422l104 59" stroke="#214cc4" stroke-width="4"/>
+</g></svg>

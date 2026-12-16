@@ -1,0 +1,136 @@
+#poster {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #f7f4eb;
+  color: #141b24;
+  --accent: #214cc4;
+  font-family: var(--font-geist-sans);
+}
+#poster.home,
+#poster.dungship {
+  background: #214cc4;
+  color: white;
+  --accent: white;
+}
+#poster.dungship {
+  background: #141b24;
+  --accent: #acbcff;
+}
+#poster::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(currentColor 1px, transparent 1px),
+    linear-gradient(90deg, currentColor 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(90deg, transparent 20%, black);
+  opacity: 0.105;
+}
+#poster .byline,
+#poster .domain,
+#poster .title {
+  position: absolute;
+  left: 68px;
+}
+#poster .byline {
+  top: 50px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-size: 26px;
+  font-weight: 550;
+  letter-spacing: -0.045em;
+}
+#poster .byline img {
+  width: 76px;
+  height: 63px;
+}
+#poster .domain {
+  bottom: 48px;
+  font: 22px var(--font-geist-mono);
+  letter-spacing: -0.035em;
+}
+#poster .title {
+  top: 189px;
+  font-size: 94px;
+  font-weight: 590;
+  letter-spacing: -0.075em;
+  line-height: 1;
+}
+#poster .title i {
+  display: block;
+  color: var(--accent);
+  font: italic 460 143px / 0.9 var(--font-newsreader);
+  letter-spacing: -0.075em;
+  margin: 8px 0 0 -4px;
+}
+#poster .subtitle {
+  margin-top: 21px;
+  font-size: 34px;
+  font-weight: 440;
+  letter-spacing: -0.04em;
+}
+#poster svg {
+  position: absolute;
+  inset: 0;
+  color: var(--accent);
+  opacity: 0.76;
+}
+#poster .art {
+  position: absolute;
+  left: 650px;
+  top: 83px;
+  width: 740px;
+  height: auto;
+  transform: rotate(-7deg);
+  box-shadow:
+    0 22px 48px #101c4126,
+    0 4px 7px #101c411a;
+  overflow: hidden;
+}
+#poster .art img {
+  max-width: none;
+  width: 100%;
+}
+#poster.home .art {
+  left: 492px;
+  top: 45px;
+  width: 715px;
+  height: auto;
+  transform: none;
+  box-shadow: none;
+  filter: drop-shadow(12px 30px 24px #05174447);
+}
+#poster.thu-dental .art img {
+  width: 622px;
+  margin: 0;
+}
+#poster.dungship .art {
+  background: #10151b;
+  box-shadow: -12px 14px #214cc4;
+  border: 1px solid #46566b;
+}
+#poster.dungship .art img {
+  width: 855px;
+  margin: -34px 0 0 -188px;
+}
+#poster .byline img {
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+#poster:not(.home) svg {
+  transform: translate(-135px, 66px);
+}
+#poster.thu-dental .art {
+  left: 618px;
+  width: 622px;
+  height: auto;
+  top: 122px;
+}
+#poster.dungship .art {
+  left: 614px;
+  height: 443px;
+}

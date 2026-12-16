@@ -1,0 +1,212 @@
+@keyframes arrive {
+  from {
+    opacity: 0.55;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0.68;
+    translate: 0 14px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes panel {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes next-print {
+  from {
+    opacity: 0.45;
+    translate: var(--step) 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes confirm {
+  from {
+    opacity: 0.65;
+    scale: 0.85;
+    rotate: -7deg;
+  }
+  65% {
+    scale: 1.04;
+    rotate: 1deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+/* The server markup and resting styles always show the complete page. */
+@media (prefers-reduced-motion: no-preference) {
+  .display-name,
+  .intro p,
+  .intro > div,
+  .case-study h1,
+  [data-reveal=""][data-enter] {
+    animation: arrive var(--duration-enter) var(--ease-paper) backwards;
+  }
+  .display-name span {
+    animation: arrive var(--duration-enter) var(--ease-paper) 60ms backwards;
+  }
+  .intro p {
+    animation-delay: 100ms;
+  }
+  .intro > div {
+    animation-delay: 160ms;
+  }
+  .hero-plane .trail-ink,
+  [data-reveal="trail"][data-enter] .trail-ink {
+    animation: trace 820ms var(--ease-paper) 120ms backwards;
+  }
+  [data-reveal="photo"][data-enter],
+  .case-study .frame > img {
+    animation: unfold var(--duration-enter) var(--ease-paper) backwards;
+  }
+  .activity:nth-child(even)[data-enter] {
+    animation-delay: 55ms;
+  }
+  [data-enter] .letter .stamp {
+    animation: confirm var(--duration-panel) var(--ease-paper) 240ms backwards;
+  }
+  [data-enter]:focus-within,
+  .intro > div:focus-within {
+    animation: none;
+  }
+
+  .mobile-index[data-state="open"] {
+    animation: panel var(--duration-panel) var(--ease-paper);
+    transform-origin: top right;
+  }
+  .mobile-index[data-state="open"] [role="menuitem"] {
+    animation: arrive var(--duration-panel) var(--ease-paper) backwards;
+  }
+  .mobile-index [role="menuitem"]:nth-child(2) {
+    animation-delay: 20ms;
+  }
+  .mobile-index [role="menuitem"]:nth-child(3) {
+    animation-delay: 40ms;
+  }
+  .mobile-index [role="menuitem"]:nth-child(4) {
+    animation-delay: 60ms;
+  }
+  .mobile-index [role="menuitem"]:nth-child(5) {
+    animation-delay: 80ms;
+  }
+  .mobile-index [role="menuitem"]:nth-child(6) {
+    animation-delay: 100ms;
+  }
+
+  .gallery-view[data-state="open"] {
+    animation: panel var(--duration-panel) var(--ease-paper);
+  }
+  .gallery-view [data-direction="1"] {
+    --step: 14px;
+  }
+  .gallery-view [data-direction="-1"] {
+    --step: -14px;
+  }
+  .gallery-view [data-direction]:not([data-direction="0"]) > * {
+    animation: next-print var(--duration-panel) var(--ease-paper);
+  }
+  .gallery-view [data-direction]:not([data-direction="0"]) > div {
+    animation-delay: 30ms;
+    animation-fill-mode: backwards;
+  }
+
+  :is(.intro, .letter, .case-study) [data-slot="button"] {
+    transition:
+      translate var(--duration-fast) var(--ease-paper),
+      background-color var(--duration-fast),
+      opacity var(--duration-fast);
+  }
+  :is(.intro, .letter, .case-study)
+    [data-slot="button"]:is(:hover, :focus-visible) {
+    translate: 0 -2px;
+  }
+  :is(.intro, .letter, .case-study) [data-slot="button"]:active {
+    translate: 0 1px;
+  }
+
+  :is(
+      .text-link,
+      .social,
+      footer a,
+      .mast button,
+      .mobile-index a,
+      .activity button
+    )
+    svg {
+    transition:
+      translate var(--duration-fast) var(--ease-paper),
+      rotate var(--duration-panel) var(--ease-paper);
+  }
+  .text-link:is(:hover, :focus-visible) svg {
+    translate: 3px 0;
+  }
+  .text-link[href^="https"]:is(:hover, :focus-visible) svg {
+    translate: 2px -2px;
+  }
+  .mobile-index [data-highlighted] svg {
+    translate: 2px 2px;
+  }
+  :is(.social, footer a, .activity button):is(:hover, :focus-visible) svg {
+    translate: 0 -3px;
+  }
+  .mast button:is(:hover, :focus-visible) svg {
+    rotate: -12deg;
+  }
+
+  .letter [data-slot="field-label"] {
+    transition: color var(--duration-fast);
+  }
+  .letter [data-slot="field"]:focus-within label {
+    color: var(--cobalt);
+  }
+  [data-copied="true"] svg {
+    animation: confirm var(--duration-panel) var(--ease-paper);
+  }
+  [data-sent="true"] output,
+  [data-sent="true"] .stamp,
+  #contact output:not(.letter output):not(:empty) {
+    animation: arrive var(--duration-panel) var(--ease-paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
