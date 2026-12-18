@@ -22,10 +22,11 @@ export default function NotFound() {
           </div>
         </div>
         <Image
-          src="/branding/plane-study.svg"
+          src="/images/profile/desk.webp"
           alt=""
-          width={796}
-          height={580}
+          width={1374}
+          height={1145}
+          className="rounded-3xl"
         />
       </div>
     </div>

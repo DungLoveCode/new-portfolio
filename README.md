@@ -2,11 +2,11 @@
 
 [View the live portfolio](https://luongtuandung.id.vn)
 
-Personal portfolio built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. The Paper Plane homepage introduces my work, studies and interests. The interactive [plane model](public/models/signature.glb) loads for larger screens with a fine pointer. A [static render](public/branding/plane.webp) covers phones, reduced motion and WebGL failures.
+Personal portfolio built with Next.js, TypeScript, Tailwind CSS and shadcn/ui. The single-page layout brings together my work, studies and interests. Open a project’s case study to read the implementation notes and examples without leaving the page.
 
 ## Local development
 
-Use Bun 1.4.4. Run `bun install --frozen-lockfile` and `bun run dev`. Open http://localhost:3000. Check changes with `bun run lint`, `bunx tsc --noEmit` and `bun run build`. The build fetches Geist, Geist Mono and Newsreader for self-hosting.
+Use Bun 1.4.4. Run `bun install --frozen-lockfile` and `bun run dev`. Open http://localhost:3000. Check changes with `bun run lint`, `bunx tsc --noEmit` and `bun run build`. The build fetches DM Sans and Bricolage Grotesque for self-hosting.
 
 ## Components
 
@@ -14,11 +14,11 @@ The existing Tailwind CSS v4 Turbopack loader processes src/app/globals.css. Edi
 
 ## Structure
 
-Use src/config/site.ts for identity, links and anchor IDs. Keep the root layout responsible for fonts, default metadata and global navigation. New homepage sections should use the matching ID and tabIndex={-1} for keyboard navigation. Use src/components/layout for the shell, src/components/ui for primitives, src/components/sections for homepage sections and src/components/features for the contact form. Edit src/data/profile.ts for activities, education and skills. The project list in src/data/projects.ts supplies case studies, links, metadata and the pre-stream 404 check in src/proxy.ts.
+Use src/config/site.ts for identity, links and anchor IDs. Keep the root layout responsible for fonts, default metadata and global navigation. New homepage sections should use the matching ID and tabIndex={-1} for keyboard navigation. Use src/components/layout for the shell, src/components/ui for primitives, src/components/sections for homepage sections and src/components/features for the contact form. Edit src/data/profile.ts for activities, education and skills. The project list in src/data/projects.ts supplies case studies, links, structured data and redirects from the old project URLs to homepage anchors.
 
 ## Search and sharing
 
-The homepage and three case studies use [branded previews](public/og), canonical URLs and server-rendered JSON-LD.See the live [sitemap](https://luongtuandung.id.vn/sitemap.xml) and [robots.txt](https://luongtuandung.id.vn/robots.txt).
+The homepage and project anchors share a [branded preview](public/og/home.png), one canonical URL and server-rendered JSON-LD. See the live [sitemap](https://luongtuandung.id.vn/sitemap.xml) and [robots.txt](https://luongtuandung.id.vn/robots.txt).
 
 ## Hosting
 

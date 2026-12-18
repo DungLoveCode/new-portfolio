@@ -24,7 +24,7 @@ export const skills = [
       [
         "JavaScript",
         SiJavascript,
-        "I use JavaScript to respond to clicks and update what people see in the browser.",
+        "I used JavaScript alongside Django on DungShip. Try changing a heading in the live editor.",
         "dungship",
       ],
       [
@@ -100,44 +100,64 @@ export const schools = [
 ];
 export const milestones = [
   {
-    date: "2026",
-    name: "VNPT Con Cuong",
-    type: "Internship",
+    date: "Con Cuông High School",
+    name: "Coding club founder and president",
+    type: "Leadership",
     detail:
-      "During my telecommunications internship, I learned about digital signatures, electronic customs clearance and the platforms used to manage imports and exports.",
+      "I started the Computer Science and Programming Club at my school. The school recognised my work leading the club.",
+    file: "club",
+    width: 1281,
+    height: 915,
+    alt: "Con Cuông High School’s recognition of Luong Tuan Dung as president of its Computer Science and Programming Club.",
   },
   {
-    date: "2022",
+    date: "23 February – 22 May 2026",
+    name: "VNPT Con Cuông",
+    type: "Internship",
+    detail:
+      "At the Con Cuông Telecommunications Center, I learned how businesses use digital signatures and electronic customs systems to manage imports and exports.",
+    file: "vnpt",
+    width: 1280,
+    height: 1024,
+    alt: "VNPT Nghệ An certificate of completion for Luong Tuan Dung’s three-month internship at Con Cuông Telecommunications Center.",
+  },
+  {
+    date: "2022–2023",
     name: "The Kindness Scholarship",
     type: "Scholarship",
     detail:
-      "I received the British Consul General’s Scholarship at Nisai Global School.",
+      "When I was accepted into Nisai Global School, I received the British Consul General’s Kindness Scholarship for the 2022–2023 school year.",
+    file: "scholarship",
+    width: 2048,
+    height: 1536,
+    alt: "Nisai Global School acceptance and Kindness Scholarship award for Luong Tuan Dung for 2022–2023.",
   },
 ];
 export const activities = [
   {
     title: "Table tennis",
     art: "rally",
-    alt: "A paddle and ball above the white lines of a blue table.",
+    alt: "An illustration of a red paddle and white ball on a blue table.",
+    caption: "Cuong Binh club",
     detail:
-      "I play table tennis and take part in competitions with Cuong Binh club.",
+      "I practise with the club and take part in table tennis competitions.",
   },
   {
-    title: "Community meals",
+    title: "Happy Meal",
     art: "meal",
-    alt: "Steam rising from a bowl of rice.",
-    detail: "I helped raise funds for meals for people receiving hemodialysis.",
+    caption: "January–June 2026",
+    detail:
+      "I helped raise money for meals for dialysis patients at Tây Nam Nghệ An Regional General Hospital through Suất ăn yêu thương.",
+    document: { file: "happy-meal", width: 1402, heading: 438, body: 599 },
+    alt: "Hospital certificate recognising Luong Tuan Dung’s participation in Suất ăn yêu thương from January through June 2026.",
   },
   {
-    title: "Meditation",
+    title: "Gosinga meditation",
     art: "meditation",
-    alt: "The sun reflected in ripples on still water.",
-    detail: "I attended a meditation course at Gosinga.",
-  },
-  {
-    title: "Music",
-    art: "music",
-    alt: "A record seen from above, with a blue paper label.",
-    detail: "When I step away from my desk, I like to put on music.",
+    caption: "1–9 June 2024",
+    detail:
+      "I spent nine days at Quang Phúc Pagoda in Hanoi completing a Gosinga meditation course.",
+    document: { file: "gosinga", width: 960, heading: 575, body: 620 },
+    alt: "Gosinga certificate for Luong Tuan Dung’s nine-day meditation course at Quang Phúc Pagoda.",
   },
 ];

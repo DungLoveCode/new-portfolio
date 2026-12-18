@@ -101,7 +101,7 @@ export function ContactForm() {
         </p>
         <div className="stamp">
           <Image
-            src="/branding/symbol-cobalt.svg"
+            src="/branding/symbol-white.svg"
             alt=""
             width={38}
             height={38}

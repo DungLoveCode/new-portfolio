@@ -12,6 +12,7 @@
       "!node_modules",
       "!.next",
       "!dist",
+      "!!test-results",
       "!build",
       "!!docs/stage-7/review.html",
       "!!.agents/skills",

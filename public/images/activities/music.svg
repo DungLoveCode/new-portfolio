@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
-<defs><pattern id="s" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#f8dfa8"/><path d="M0 0H16V32H0Z" fill="#f39e75"/></pattern></defs>
-<rect width="400" height="480" fill="url(#s)"/>
-<g transform="translate(156 278)"><circle r="233" fill="#1a2337"/>
-<path d="M0 0L-201 -81A217 217 0 0 1 -127 -176ZM0 0L201 81A217 217 0 0 1 127 176Z" fill="#424965"/>
-<g fill="none" stroke="#65738c" stroke-width="2"><circle r="218"/><circle r="205"/><circle r="191"/><circle r="173"/><circle r="154"/><circle r="136"/><circle r="118"/></g>
-<circle r="85" fill="#4265db"/><circle r="13" fill="#ffefbd"/></g>
-<path d="M350 10V165L270 283" fill="none" stroke="#fff5de" stroke-width="16"/><path d="M286 257l-34 50" stroke="#fd7548" stroke-width="34"/>
-</svg>

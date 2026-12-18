@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+
 import { useState } from "react";
 import { skills } from "@/data/profile";
 import { projects } from "@/data/projects";
@@ -18,15 +18,15 @@ export function Skills() {
         At my desk
       </h2>
       <fieldset>
-        <legend className="text-muted-foreground mb-5">
-          Choose a tool to see how I use it.
+        <legend className="text-muted-foreground mb-4">
+          Select a tool to see where I’ve used it.
         </legend>
         {skills.map(({ label, tools }) => (
-          <div key={label} className="border-t py-3">
+          <div key={label} className="tool-row border-t py-2">
             <h3 className="text-sm font-medium text-muted-foreground">
               {label}
             </h3>
-            <div className="-ml-2 flex flex-wrap gap-x-1 gap-y-1">
+            <div className="flex flex-wrap gap-x-4">
               {tools.map((tool) => {
                 const [title, Icon] = tool;
                 return (
@@ -40,7 +40,7 @@ export function Skills() {
                       onChange={() => select(tool)}
                       aria-controls="tool-note"
                     />
-                    <Icon aria-hidden className="size-5" />
+                    <Icon aria-hidden className="size-4" />
                     {title}
                   </label>
                 );
@@ -53,7 +53,7 @@ export function Skills() {
         id="tool-note"
         aria-live="polite"
         aria-atomic="true"
-        className="mt-2 min-h-36"
+        className="mt-3 min-h-32"
       >
         <div
           key={name}
@@ -64,13 +64,13 @@ export function Skills() {
             {note}
           </p>
           {project && (
-            <Link
+            <a
               className="text-link ml-4 gap-1 text-primary"
-              href={`/projects/${project.slug}`}
+              href={`#${project.slug}`}
             >
               {project.title}
               <ArrowUpRight aria-hidden size={16} />
-            </Link>
+            </a>
           )}
         </div>
       </div>

@@ -26,9 +26,12 @@ export function Education() {
           ))}
         </ol>
         <section data-reveal="" id="a-levels" aria-labelledby="results-heading">
+          <p className="mb-2 font-mono text-sm text-primary">
+            Cambridge International · 2026
+          </p>
           <h3
             id="results-heading"
-            className="font-heading text-primary text-4xl tracking-tight md:text-[clamp(2rem,3.4vw,4rem)]"
+            className="font-heading text-3xl tracking-tight"
           >
             A Level results
           </h3>
@@ -47,7 +50,7 @@ export function Education() {
                 <dd
                   className={
                     result
-                      ? "shrink-0 font-heading text-2xl italic text-primary lg:text-3xl"
+                      ? "shrink-0 mark-result font-heading text-2xl font-bold lg:text-3xl"
                       : "text-sm text-muted-foreground"
                   }
                 >
@@ -58,7 +61,8 @@ export function Education() {
           </dl>
           {results.some(({ result }) => result === null) && (
             <p className="mt-4 text-sm text-muted-foreground">
-              Expected on <time dateTime="2027-01-07">7 January 2027</time>
+              Pending results expected on{" "}
+              <time dateTime="2027-01-07">7 January 2027</time>
             </p>
           )}
         </section>

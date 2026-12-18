@@ -2,7 +2,7 @@ export function Exploring() {
   return (
     <section data-reveal="photo" className="notebook">
       <h2 className="section-title">Currently exploring</h2>
-      <p className="text-primary font-mono text-sm mb-7">
+      <p className="text-primary font-bold mb-5">
         My questions about AI agents
       </p>
       <ol>

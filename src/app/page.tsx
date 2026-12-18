@@ -20,13 +20,15 @@ export default function Home() {
       <StructuredData />
       <Reveals />
       <Hero />
-      <About />
       <Projects />
+      <div className="bio band">
+        <About />
+      </div>
       <div className="frame chapter desk" id="skills" tabIndex={-1}>
         <Skills />
         <Exploring />
       </div>
-      <div id="studies" tabIndex={-1} className="chapter bg-secondary">
+      <div id="studies" tabIndex={-1} className="chapter campus band">
         <div className="frame">
           <Education />
           <Experience />

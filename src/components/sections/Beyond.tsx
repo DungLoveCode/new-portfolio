@@ -2,6 +2,7 @@
 import { ArrowLeft, ArrowRight, Expand } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { CertificateZoom } from "@/components/features/CertificateZoom";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,6 +12,49 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { activities } from "@/data/profile";
+
+function Sketch({ index, alt = "" }: { index: number; alt?: string }) {
+  return (
+    <span className="sketch" data-art={activities[index].art}>
+      <Image
+        src="/images/activities/sketches.webp"
+        alt={alt}
+        width={1254}
+        height={1254}
+        sizes="(max-width:640px) 90vw, 660px"
+      />
+    </span>
+  );
+}
+
+function Excerpts({
+  index,
+  preview = false,
+}: {
+  index: number;
+  preview?: boolean;
+}) {
+  const { document, alt } = activities[index];
+  if (!document) return null;
+  return (
+    <span
+      data-record={document.file}
+      className={preview ? "journal-slip" : "journal-document"}
+    >
+      {(["heading", "body"] as const).map((part) => (
+        <Image
+          key={part}
+          src={`/images/records/${document.file}-${part}.webp`}
+          width={document.width}
+          height={document[part]}
+          loading={preview ? "lazy" : "eager"}
+          sizes={preview ? "110px" : "1100px"}
+          alt={!preview && part === "heading" ? alt : ""}
+        />
+      ))}
+    </span>
+  );
+}
 
 export function Beyond() {
   const [current, setCurrent] = useState(0);
@@ -26,7 +70,7 @@ export function Beyond() {
     <section id="beyond" tabIndex={-1} className="frame chapter">
       <h2 className="headline mb-8 md:mb-12">Beyond code</h2>
       <div className="scrapbook">
-        {activities.map(({ title, art, detail }, index) => (
+        {activities.map(({ title, art, detail, caption, document }, index) => (
           <div data-reveal="photo" className="activity" key={art}>
             <Dialog
               onOpenChange={(open) => {
@@ -37,26 +81,36 @@ export function Beyond() {
               }}
             >
               <DialogTrigger asChild>
-                <button type="button" className="group w-full text-left">
-                  <Image
-                    className="w-full motion-safe:transition-transform group-hover:motion-safe:-rotate-2"
-                    alt=""
-                    src={`/images/activities/${art}.svg`}
-                    width={400}
-                    height={480}
-                  />
-                  <span className="mt-5 flex items-center gap-2 justify-between font-heading text-xl tracking-tight group-hover:underline sm:text-2xl lg:text-3xl">
+                <button type="button" className="group block w-full text-left">
+                  <span className="journal-print">
+                    <Sketch index={index} />
+                    <Excerpts index={index} preview />
+                  </span>
+                  <span className="mt-3 flex items-center gap-2 justify-between font-heading text-xl tracking-tight group-hover:underline sm:text-2xl lg:text-[1.7rem]">
                     {title}
                     <Expand
                       aria-hidden
                       className="size-4 shrink-0 text-primary"
                     />
                   </span>
+                  <span className="mt-1 block text-sm font-semibold text-primary">
+                    {document
+                      ? "View certificate"
+                      : "Behind the laptop sticker"}
+                  </span>
+                  <span className="mt-2 block font-mono text-xs">
+                    {caption}
+                  </span>
                 </button>
               </DialogTrigger>
               <DialogContent
-                className="gallery-view max-h-[92dvh] overflow-auto rounded-none p-6 sm:max-w-3xl"
+                className="gallery-view max-h-[92dvh] overflow-auto rounded-none p-4 sm:p-6 sm:max-w-3xl"
                 onKeyDown={(event) => {
+                  if (
+                    event.target instanceof HTMLElement &&
+                    event.target.closest(".certificate-window")
+                  )
+                    return;
                   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
                     event.preventDefault();
                     move(event.key === "ArrowLeft" ? -1 : 1);
@@ -67,24 +121,34 @@ export function Beyond() {
                   aria-live="polite"
                   aria-atomic="true"
                   data-direction={direction}
-                  className="grid items-center gap-6 pt-7 sm:grid-cols-2"
+                  className="grid min-w-0 grid-cols-1 gap-2 pt-3"
                 >
-                  <Image
-                    key={activity.art}
-                    src={`/images/activities/${activity.art}.svg`}
-                    width={400}
-                    height={480}
-                    alt={activity.alt}
-                    className="mx-auto max-h-[46dvh] sm:max-h-[60dvh] w-full object-contain"
-                  />
                   <div key={activity.title}>
-                    <DialogTitle className="font-heading text-4xl font-normal tracking-tight">
+                    <DialogTitle className="font-heading text-3xl font-normal tracking-tight">
                       {activity.title}
                     </DialogTitle>
-                    <DialogDescription className="mt-3 text-lg text-foreground">
+                    <DialogDescription className="mt-2 text-base text-foreground">
                       {activity.detail}
                     </DialogDescription>
                   </div>
+                  {activity.document ? (
+                    <div className="min-w-0">
+                      <CertificateZoom key={activity.art}>
+                        <Excerpts index={current} />
+                      </CertificateZoom>
+                      <p className="mt-2 text-center text-xs text-muted-foreground">
+                        Certificate excerpts · Date of birth omitted
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <Sketch index={current} alt={activity.alt} />
+                      <p className="mt-4 text-center text-sm">
+                        The little red paddle on the cat’s laptop is a nod to my
+                        club.
+                      </p>
+                    </div>
+                  )}
                 </div>
                 <div className="flex items-center justify-between border-t pt-3">
                   <Button
@@ -109,19 +173,12 @@ export function Beyond() {
                 </div>
               </DialogContent>
             </Dialog>
-            <p className="mt-2 text-[0.96rem] leading-relaxed text-muted-foreground">
+            <p className="mt-1 text-[0.96rem] leading-relaxed text-muted-foreground">
               {detail}
             </p>
           </div>
         ))}
       </div>
-      <blockquote
-        data-reveal=""
-        className="mx-auto mt-14 max-w-[32ch] text-center font-heading text-3xl leading-tight tracking-tight text-primary md:mt-24 md:text-5xl"
-      >
-        “The only man who never makes a mistake is the man who never does
-        anything.”
-      </blockquote>
     </section>
   );
 }

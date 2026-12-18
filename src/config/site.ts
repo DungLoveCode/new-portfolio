@@ -2,8 +2,8 @@ export const site = {
   name: "Luong Tuan Dung",
   url: "https://luongtuandung.id.vn",
   description:
-    "Luong Tuan Dung is a student and web developer from Nghe An, Vietnam, exploring computer science and AI agents.",
-  location: "Nghe An, Vietnam",
+    "Explore Luong Tuan Dung’s web projects, Cambridge A Levels, coding club leadership and interest in AI agents in Nghệ An, Vietnam.",
+  location: "Nghệ An, Vietnam",
   email: "dung.luong1812k9@gmail.com",
   github: "https://github.com/DungLoveCode",
   facebook: "https://www.facebook.com/dung.luong18",
@@ -11,8 +11,8 @@ export const site = {
 };
 
 export const navigation = [
-  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "studies", label: "Education" },
   { id: "beyond", label: "Beyond code" },

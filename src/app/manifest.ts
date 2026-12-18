@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Dung",
     start_url: "/",
     display: "browser",
-    background_color: "#f7f4eb",
-    theme_color: "#214cc4",
+    background_color: "#fffaf0",
+    theme_color: "#ded6ff",
     icons: [192, 512].flatMap((size) =>
       (["any", "maskable"] as const).map((purpose) => ({
         src: `/branding/${purpose === "any" ? "icon" : "maskable"}-${size}.png`,

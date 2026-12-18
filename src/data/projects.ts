@@ -10,6 +10,7 @@ export const projects = [
     url: "https://www.nhakhoabacsithu.io.vn/",
     action: "Visit the clinic website",
     alt: "The Vietnamese homepage of Nha Khoa Bác Sĩ Thu with a watercolour illustration of a dentist and a young patient.",
+    question: "Finding prices on a phone",
     notes: [
       [
         "Before a visit",
@@ -36,6 +37,7 @@ export const projects = [
     url: "https://github.com/DungLoveCode/django-dungship",
     action: "View source on GitHub",
     alt: "DungShip’s dark homepage with its featured video and coding tutorial navigation.",
+    question: "How Markdown becomes a lesson",
     notes: [
       [
         "Writing for developers",
@@ -62,6 +64,7 @@ export const projects = [
     url: "https://quiet-interval-inky.vercel.app/",
     action: "Open Quiet Interval",
     alt: "Quiet Interval’s 25-minute timer and study settings over the Lily Pond wallpaper.",
+    question: "How I avoid counting a session twice",
     notes: [
       [
         "Two ways to focus",

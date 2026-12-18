@@ -32,27 +32,18 @@ export function ProjectExample({
   }
   if (slug === "dungship") {
     return (
-      <figure className="mt-7">
+      <figure>
         <figcaption className="mb-3 text-sm text-muted-foreground">
-          An example of the same tutorial in Markdown and on the page
+          Try this in the editor to combine a heading, bold text and inline
+          code.
         </figcaption>
         <pre className="bg-ink p-5 text-paper text-sm whitespace-pre-wrap">
           <code>
             {
-              "## Hello, Django\n\nStart the server with `python manage.py runserver`."
+              "## My first Python script\n\nRun **hello.py** with `python hello.py`."
             }
           </code>
         </pre>
-        <div className="bg-secondary p-5">
-          <strong className="mb-3 block text-2xl tracking-tight">
-            Hello, Django
-          </strong>
-          Start the server with{" "}
-          <code className="text-sm text-primary">
-            python manage.py runserver
-          </code>
-          .
-        </div>
       </figure>
     );
   }

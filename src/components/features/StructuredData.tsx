@@ -1,23 +1,23 @@
 import { site } from "@/config/site";
-import { type Project, pageUrl } from "@/lib/seo";
+import { projects } from "@/data/projects";
 
 const author = { "@id": `${site.url}/#person` };
 const website = { "@id": `${site.url}/#website` };
 
-export function StructuredData({ project }: { project?: Project }) {
-  const url = pageUrl(project);
+export function StructuredData() {
+  const url = new URL("/", site.url).href;
   const person = {
     ...author,
     "@type": "Person",
     name: site.name,
-    url: pageUrl(),
+    url,
     description: site.description,
     sameAs: [site.github, site.facebook],
     knowsAbout: ["Web development", "Computer science", "AI agents"],
     alumniOf: { "@type": "EducationalOrganization", name: "Hexagon" },
   };
-  const work = project && {
-    "@id": `${url}#project`,
+  const work = projects.map((project) => ({
+    "@id": `${url}#${project.slug}`,
     name: project.title,
     description: project.description,
     image: new URL(project.screenshot, site.url).href,
@@ -29,7 +29,7 @@ export function StructuredData({ project }: { project?: Project }) {
           programmingLanguage: "Python",
         }
       : { "@type": "CreativeWork", url: project.url }),
-  };
+  }));
   const data = {
     "@context": "https://schema.org",
     "@graph": [
@@ -37,17 +37,18 @@ export function StructuredData({ project }: { project?: Project }) {
       {
         ...website,
         "@type": "WebSite",
-        url: pageUrl(),
+        url,
         name: site.name,
         publisher: author,
       },
       {
-        "@type": project ? "WebPage" : "ProfilePage",
+        "@type": "ProfilePage",
         url,
-        name: project?.title ?? site.name,
-        description: project?.description ?? site.description,
+        name: site.name,
+        description: site.description,
         isPartOf: website,
-        mainEntity: work ?? author,
+        mainEntity: author,
+        mentions: work,
       },
     ],
   };

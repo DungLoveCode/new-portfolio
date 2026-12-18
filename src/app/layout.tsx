@@ -1,27 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { site } from "@/config/site";
 import "./globals.css";
 
-const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const mono = Geist_Mono({
-  preload: false,
-  variable: "--font-geist-mono",
+const sans = DM_Sans({ variable: "--font-body", subsets: ["latin"] });
+const display = Bricolage_Grotesque({
+  variable: "--font-display",
   subsets: ["latin"],
-});
-const editorial = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Student & Developer`,
+    default: `${site.name} | Student & Web Developer`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -34,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${editorial.variable} antialiased`}
+      className={`${sans.variable} ${display.variable} antialiased`}
     >
       <body id="top">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

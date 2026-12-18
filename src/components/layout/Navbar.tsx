@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -52,63 +53,58 @@ export function Navbar() {
   const active = useActiveSection();
   const reduce = useReducedMotion();
   return (
-    <header
-      className={`mast sticky top-0 z-30 ${active ? "reading" : "cover"}`}
-    >
+    <header className="mast sticky top-0 z-30">
       <div className="frame flex h-(--header-height) items-center justify-between">
-        <a
-          className="flex min-h-11 items-center"
-          href="/#top"
-          aria-label={`${site.name}, home`}
-        >
+        <a className="brand" href="/#top" aria-label={`${site.name}, home`}>
           <Image
-            src="/branding/symbol-white.svg"
             alt=""
-            width={60}
-            height={60}
-            className={
-              active
-                ? "hidden size-12 md:size-15 dark:block"
-                : "size-12 md:size-15"
-            }
+            width={44}
+            height={44}
+            src="/branding/symbol-white.svg"
           />
-          {active && (
-            <Image
-              src="/branding/symbol-cobalt.svg"
-              width={60}
-              height={60}
-              className="size-12 md:size-15 dark:hidden"
-              alt=""
-            />
-          )}
+          Dung
         </a>
         <nav
           aria-label="Main"
-          className="hidden items-center gap-5 font-medium md:flex lg:gap-9 lg:text-lg"
+          className="hidden items-center gap-5 font-medium lg:flex xl:gap-9"
         >
-          {navigation.map(({ id, label }) => (
-            <a
-              key={id}
-              aria-current={active === id ? "location" : undefined}
-              className="nav-link relative inline-flex min-h-11 items-center"
-              href={`/#${id}`}
-            >
-              {label}
-              {active === id && (
-                <motion.span
-                  layoutId="section-indicator"
-                  transition={{
-                    duration: reduce ? 0 : 0.22,
-                    ease: [0.22, 0.68, 0.22, 1],
-                  }}
-                  className="absolute inset-x-0 bottom-1 h-0.5 bg-current"
-                />
-              )}
-            </a>
-          ))}
+          {navigation
+            .filter((item) => item.id !== "contact")
+            .map(({ id, label }) => (
+              <a
+                key={id}
+                aria-current={active === id ? "location" : undefined}
+                className="nav-link relative inline-flex min-h-11 items-center"
+                href={`/#${id}`}
+              >
+                {label}
+                {active === id && (
+                  <motion.span
+                    layoutId="section-indicator"
+                    transition={{
+                      duration: reduce ? 0 : 0.22,
+                      ease: [0.22, 0.68, 0.22, 1],
+                    }}
+                    className="absolute inset-x-0 bottom-1 h-0.5 bg-current"
+                  />
+                )}
+              </a>
+            ))}
         </nav>
         <div className="flex items-center gap-1">
+          {active && (
+            <a
+              href="#top"
+              aria-label="Return to top"
+              className="grid size-11 place-items-center rounded-full hover:bg-card lg:hidden"
+            >
+              <ArrowUp size={20} aria-hidden />
+            </a>
+          )}
           <ThemeSwitcher />
+          <a href="/#contact" className="action hidden lg:inline-flex">
+            Contact <ArrowUpRight size={18} aria-hidden />
+          </a>
           <MobileNav active={active} />
         </div>
       </div>

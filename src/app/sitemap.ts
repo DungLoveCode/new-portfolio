@@ -1,7 +1,5 @@
 import type { MetadataRoute } from "next";
-import { projects } from "@/data/projects";
-import { pageUrl } from "@/lib/seo";
-
+import { site } from "@/config/site";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [pageUrl(), ...projects.map(pageUrl)].map((url) => ({ url }));
+  return [{ url: new URL("/", site.url).href }];
 }

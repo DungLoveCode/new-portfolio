@@ -21,7 +21,7 @@ export function MobileNav({ active }: { active?: string }) {
           variant="ghost"
           size="icon"
           type="button"
-          className="group md:hidden"
+          className="group lg:hidden"
           aria-label="Navigation menu"
         >
           <Menu className="size-6 group-data-[state=open]:hidden" />
