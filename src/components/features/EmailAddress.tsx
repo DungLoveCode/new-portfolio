@@ -18,7 +18,7 @@ export function EmailAddress() {
     <>
       <div className="flex flex-wrap items-center gap-2">
         <a
-          className="text-link select-all break-all text-[clamp(1rem,2vw,1.5rem)]"
+          className="text-link select-all break-all text-[clamp(1rem,2vw,1.5rem)] font-bold"
           href={`mailto:${site.email}`}
         >
           {site.email}
@@ -26,7 +26,7 @@ export function EmailAddress() {
         <Button
           type="button"
           variant="ghost"
-          size="sm"
+          className="min-h-11 px-2"
           data-copied={status === "Email copied"}
           aria-label="Copy email address"
           onClick={copy}

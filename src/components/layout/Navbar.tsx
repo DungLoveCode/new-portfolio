@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -68,28 +68,26 @@ export function Navbar() {
           aria-label="Main"
           className="hidden items-center gap-5 font-medium lg:flex xl:gap-9"
         >
-          {navigation
-            .filter((item) => item.id !== "contact")
-            .map(({ id, label }) => (
-              <a
-                key={id}
-                aria-current={active === id ? "location" : undefined}
-                className="nav-link relative inline-flex min-h-11 items-center"
-                href={`/#${id}`}
-              >
-                {label}
-                {active === id && (
-                  <motion.span
-                    layoutId="section-indicator"
-                    transition={{
-                      duration: reduce ? 0 : 0.22,
-                      ease: [0.22, 0.68, 0.22, 1],
-                    }}
-                    className="absolute inset-x-0 bottom-1 h-0.5 bg-current"
-                  />
-                )}
-              </a>
-            ))}
+          {navigation.map(({ id, label }) => (
+            <a
+              key={id}
+              aria-current={active === id ? "location" : undefined}
+              className="nav-link relative inline-flex min-h-11 items-center"
+              href={`/#${id}`}
+            >
+              {label}
+              {active === id && (
+                <motion.span
+                  layoutId="section-indicator"
+                  transition={{
+                    duration: reduce ? 0 : 0.22,
+                    ease: [0.22, 0.68, 0.22, 1],
+                  }}
+                  className="absolute inset-x-0 bottom-1 h-0.5 bg-current"
+                />
+              )}
+            </a>
+          ))}
         </nav>
         <div className="flex items-center gap-1">
           {active && (
@@ -102,9 +100,6 @@ export function Navbar() {
             </a>
           )}
           <ThemeSwitcher />
-          <a href="/#contact" className="action hidden lg:inline-flex">
-            Contact <ArrowUpRight size={18} aria-hidden />
-          </a>
           <MobileNav active={active} />
         </div>
       </div>

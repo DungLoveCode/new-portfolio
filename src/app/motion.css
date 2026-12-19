@@ -1,7 +1,7 @@
 @keyframes reveal-section {
   from {
-    transform: translateY(12px);
-    opacity: 0.3;
+    transform: translateY(4px);
+    opacity: 0.75;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -9,19 +9,36 @@
     scroll-behavior: smooth;
   }
   [data-enter] {
-    animation: reveal-section 380ms ease-out;
+    animation: reveal-section 220ms ease-out;
   }
   .action,
-  .record-open img,
-  .letter .send,
-  .brand img {
-    transition: transform 180ms ease-out;
+  .letter .send {
+    transition:
+      background-color 160ms ease-out,
+      transform 120ms ease-out;
+  }
+  .action:active,
+  .letter .send:active,
+  .timer button:active,
+  .restore-example:active {
+    transform: translateY(1px);
+  }
+  .mobile-index[data-state="open"] {
+    animation: menu-in 160ms ease-out;
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
   }
   .action:hover,
-  .record-open img:hover,
-  .letter .send:hover,
-  .brand:hover img {
-    transform: translate(-2px, -3px);
+  .letter .send:hover {
+    background-color: color-mix(in srgb, var(--ink) 82%, var(--mint));
+  }
+  .dark .action:hover,
+  .dark .letter .send:hover {
+    background-color: color-mix(in srgb, var(--mint) 75%, white);
   }
 }
 @media (prefers-reduced-motion: reduce) {

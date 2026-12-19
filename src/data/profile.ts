@@ -92,10 +92,10 @@ export const skills = [
 export const schools = [
   {
     date: "2024–2026",
-    name: "Hexagon",
+    name: "Hexagon A Level programme",
     detail: "I finished my Cambridge International A Levels in November 2026.",
   },
-  { date: "2024", name: "THPT Con Cuông" },
+  { date: "2024", name: "Con Cuông High School" },
   { date: "2021–2024", name: "Nisai Global School" },
 ];
 export const milestones = [
@@ -135,21 +135,21 @@ export const milestones = [
 ];
 export const activities = [
   {
+    title: "Happy Meal",
+    art: "meal",
+    caption: "January–June 2026",
+    detail:
+      "Through Suất ăn yêu thương, I helped raise funds and hand out meals to people receiving dialysis at Tây Nam Nghệ An Regional General Hospital.",
+    document: { file: "happy-meal", width: 1402, heading: 438, body: 599 },
+    alt: "Hospital certificate recognising Luong Tuan Dung’s participation in Suất ăn yêu thương from January through June 2026.",
+  },
+  {
     title: "Table tennis",
     art: "rally",
     alt: "An illustration of a red paddle and white ball on a blue table.",
     caption: "Cuong Binh club",
     detail:
       "I practise with the club and take part in table tennis competitions.",
-  },
-  {
-    title: "Happy Meal",
-    art: "meal",
-    caption: "January–June 2026",
-    detail:
-      "I helped raise money for meals for dialysis patients at Tây Nam Nghệ An Regional General Hospital through Suất ăn yêu thương.",
-    document: { file: "happy-meal", width: 1402, heading: 438, body: 599 },
-    alt: "Hospital certificate recognising Luong Tuan Dung’s participation in Suất ăn yêu thương from January through June 2026.",
   },
   {
     title: "Gosinga meditation",

@@ -13,17 +13,17 @@ import { milestones } from "@/data/profile";
 export function Experience() {
   return (
     <section className="mt-12 md:mt-16">
-      <h2 className="section-title">Leadership, experience &amp; awards</h2>
+      <h2 className="section-title">Experience &amp; awards</h2>
       {milestones.map((item) => {
         const src = `/images/records/${item.file}.webp`;
         return (
-          <article key={item.file} className="record" data-reveal="">
+          <article key={item.file} className="record">
             <p className="record-label">
               <strong className="text-primary">{item.type}</strong>
               <span className="text-sm text-muted-foreground">{item.date}</span>
             </p>
             <div>
-              <h3 className="mt-2 mb-3 text-2xl lg:text-3xl">{item.name}</h3>
+              <h3 className="mt-3 mb-3 text-2xl lg:text-3xl">{item.name}</h3>
               <p>{item.detail}</p>
             </div>
             <Dialog>

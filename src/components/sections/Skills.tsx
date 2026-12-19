@@ -13,7 +13,7 @@ export function Skills() {
   const [name, , note, slug] = selected;
   const project = projects.find((item) => item.slug === slug);
   return (
-    <section data-reveal="" aria-labelledby="tools">
+    <section aria-labelledby="tools">
       <h2 className="section-title" id="tools">
         At my desk
       </h2>
@@ -22,11 +22,11 @@ export function Skills() {
           Select a tool to see where I’ve used it.
         </legend>
         {skills.map(({ label, tools }) => (
-          <div key={label} className="tool-row border-t py-2">
+          <div key={label} className="tool-row border-t py-3">
             <h3 className="text-sm font-medium text-muted-foreground">
               {label}
             </h3>
-            <div className="flex flex-wrap gap-x-4">
+            <div className="flex flex-wrap gap-x-4 gap-y-1">
               {tools.map((tool) => {
                 const [title, Icon] = tool;
                 return (
@@ -60,7 +60,7 @@ export function Skills() {
           className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200"
         >
           <p className="border-l-2 border-primary pl-4 font-heading text-2xl leading-tight tracking-tight">
-            <em className="text-primary">{name}. </em>
+            <strong className="text-primary">{name}. </strong>
             {note}
           </p>
           {project && (

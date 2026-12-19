@@ -1,6 +1,6 @@
 "use client";
 
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw, Undo2 } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -41,10 +41,11 @@ export function MarkdownDemo() {
             Try Markdown
           </label>
           <button
-            className="min-h-11 text-sm underline"
+            className="restore-example inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold"
             type="button"
             onClick={() => setText(sample)}
           >
+            <Undo2 size={16} aria-hidden />
             Restore example
           </button>
         </div>
@@ -56,10 +57,13 @@ export function MarkdownDemo() {
           spellCheck={false}
           aria-describedby="format-hint"
         />
-        <p id="format-hint">Use ## for a heading, **bold** or `code`.</p>
+        <p id="format-hint">
+          Try <code>## Heading</code>, <code>**bold**</code> or{" "}
+          <code>`code`</code>.
+        </p>
       </div>
       <div className="rendered">
-        <p className="mb-4 border-b border-ink/20 pb-3 text-sm font-bold">
+        <p className="mb-4 border-b border-ink/20 pb-3 text-base font-bold">
           Live preview
         </p>
         {text.split("\n").map((line, i) => (

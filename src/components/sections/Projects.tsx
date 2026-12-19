@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import { ClinicPreview } from "@/components/features/ClinicPreview";
 import { MarkdownDemo, TimerDemo } from "@/components/features/DeskDemos";
 import { ProjectExample } from "@/components/features/ProjectExample";
 import { StudyNotes } from "@/components/features/StudyNotes";
@@ -49,26 +49,10 @@ export function Projects() {
             </div>
             <div className="demo">
               {project.slug === "thu-dental" ? (
-                <a
-                  className="clinic"
-                  href={project.url}
-                  aria-label="Open Thu Dental Clinic"
-                >
-                  <Image
-                    src={project.screenshot}
-                    alt={project.alt}
-                    width={1440}
-                    height={900}
-                    sizes="(max-width:767px) 80vw, 550px"
-                  />
-                  <Image
-                    src="/images/projects/thu-mobile-watercolour.png"
-                    alt="Mobile view"
-                    width={780}
-                    height={1688}
-                    sizes="150px"
-                  />
-                </a>
+                <ClinicPreview
+                  screenshot={project.screenshot}
+                  alt={project.alt}
+                />
               ) : project.slug === "dungship" ? (
                 <MarkdownDemo />
               ) : (

@@ -2,7 +2,7 @@ import Image from "next/image";
 export function About() {
   return (
     <section id="about" tabIndex={-1} className="frame chapter story">
-      <div data-reveal="" className="story-lead">
+      <div className="story-lead">
         <h2 className="headline mb-5">About me</h2>
         <p className="editorial">
           I wrote my first <strong>Python</strong> programs in secondary school.
@@ -17,9 +17,6 @@ export function About() {
           className="portrait w-full"
           alt="Dung in his school jacket taking part in a practical activity."
         />
-        <figcaption className="pt-3 text-center italic">
-          Recognise the jacket on the cat’s chair?
-        </figcaption>
       </figure>
       <div>
         <p className="prose-line">

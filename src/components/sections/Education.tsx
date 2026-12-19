@@ -3,7 +3,7 @@ import { schools } from "@/data/profile";
 export function Education() {
   return (
     <section aria-labelledby="school">
-      <h2 data-reveal="" id="school" className="headline mb-8 md:mb-12">
+      <h2 id="school" className="headline mb-8 md:mb-12">
         Education
       </h2>
       <div className="grid items-start gap-10 md:grid-cols-[1fr_1.12fr] md:gap-[7%]">
@@ -11,12 +11,12 @@ export function Education() {
           {schools.map((school) => (
             <li
               key={school.name}
-              className="group relative mb-5 pl-6 last:mb-0 before:absolute before:top-1 before:-left-1.5 before:size-3 before:rounded-full before:bg-primary"
+              className="group relative mb-6 pl-6 last:mb-0 before:absolute before:top-1 before:-left-1.5 before:size-3 before:rounded-full before:bg-primary"
             >
               <span className="font-mono text-sm text-primary">
                 {school.date}
               </span>
-              <h3 className="mt-1 text-xl font-medium tracking-tight group-first:text-2xl">
+              <h3 className="mt-2 text-xl font-semibold tracking-tight group-first:text-2xl">
                 {school.name}
               </h3>
               {school.detail && (
@@ -25,7 +25,7 @@ export function Education() {
             </li>
           ))}
         </ol>
-        <section data-reveal="" id="a-levels" aria-labelledby="results-heading">
+        <section id="a-levels" aria-labelledby="results-heading">
           <p className="mb-2 font-mono text-sm text-primary">
             Cambridge International · 2026
           </p>

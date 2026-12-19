@@ -41,10 +41,9 @@ export function Hero() {
             </span>
           </h1>
           <p className="intro">
-            I’m a student developer from Nghệ An, Vietnam. I built a study
-            timer, a publishing platform and a website for a local dental
-            clinic. Lately, I’ve been exploring how AI agents read and write
-            code.
+            I’m a student developer. I built a study timer, a publishing
+            platform and a website for a local dental clinic. Now I’m exploring
+            how coding agents read and write code.
           </p>
           <div className="flex items-center flex-wrap gap-x-7 gap-y-3">
             <a href="#projects" className="action">
